@@ -1,0 +1,133 @@
+---
+
+- name: Create user and group for prometheus
+  hosts: prometheus_server
+  become: true
+  tasks:
+    - name: Create prometheus group
+      group:
+        name: "prometheus"
+        state: present
+        system: yes
+
+    - name: Create prometheus user
+      user:
+        name: "prometheus"
+        group: "prometheus"
+        state: present
+        createhome: no
+        shell: /usr/sbin/nologin
+        system: yes
+
+- name: Create user for node-exporter
+  hosts: node_exporters
+  become: true
+  tasks:
+    - name: Create node-exporter user
+      user:
+        name: "node_exporter"
+        state: present
+        createhome: no
+        shell: /usr/sbin/nologin
+        system: yes
+
+- name: Install and configure Prometheus
+  hosts: prometheus_server
+  become: yes
+  tasks:
+    - name: Download and install Prometheus
+      ansible.builtin.unarchive:
+        src: "https://github.com/prometheus/prometheus/releases/download/v2.48.0/prometheus-2.48.0.linux-amd64.tar.gz"
+        dest: /opt/
+        remote_src: yes
+        owner: "prometheus"
+        group: "prometheus"
+        mode: '0755'
+
+    - name: Create configuration directory
+      file:
+        path: /etc/prometheus
+        state: directory
+        owner: "prometheus"
+        group: "prometheus"
+        mode: '0755'
+
+    - name: Create data directory
+      file:
+        path: /var/lib/prometheus
+        state: directory
+        owner: "prometheus"
+        group: "prometheus"
+        mode: '0755'
+
+    - name: Create Prometheus systemd service
+      template:
+        src: prometheus.service.j2
+        dest: /etc/systemd/system/prometheus.service
+      notify:
+        - Reload and start Prometheus
+
+- name: Configure Prometheus to scrape Node Exporters
+  hosts: prometheus_server
+  become: yes
+  tasks:
+    - name: Deploy Prometheus config
+      ansible.builtin.template:
+        src: prometheus.yml.j2
+        dest: /opt/prometheus-2.48.0.linux-amd64/prometheus.yml
+        owner: prometheus
+        group: prometheus
+        mode: '0644'
+          # notify:
+          #- Reload and start Prometheus
+
+- name: Install Node Exporter
+  hosts: node_exporters
+  become: yes
+  tasks:
+    - name: Download and install Node Exporter
+      ansible.builtin.unarchive:
+        src: "https://github.com/prometheus/node_exporter/releases/download/v1.7.0/node_exporter-1.7.0.linux-amd64.tar.gz"
+        dest: /opt/
+        remote_src: yes
+        owner: "node_exporter"
+        group: "node_exporter"
+        mode: '0755'
+
+    - name: Set correct permissions on Node Exporter binary
+      ansible.builtin.file:
+        path: /opt/node_exporter-1.7.0.linux-amd64/node_exporter
+        owner: node_exporter
+        group: node_exporter
+        mode: '0755'
+
+
+    - name: Deploy systemd service file
+      ansible.builtin.template:
+        src: node_exporter.service.j2
+        dest: /etc/systemd/system/node_exporter.service
+        owner: root
+        group: root
+        mode: '0644'
+      notify:
+        - Reload systemd
+        - Ensure Node Exporter running
+       
+    - name: Immediately start and enable service
+      ansible.builtin.systemd:
+        name: node_exporter
+        state: started
+        enabled: yes
+        daemon_reload: yes
+
+          # - name: Reload systemd daemon
+          # ansible.builtin.systemd:
+          #daemon_reload: yes
+          #name: node_exporter
+          #changed_when: false
+
+          #- name: Restart Node Exporter
+          #ansible.builtin.systemd:
+          #name: node_exporter
+          #state: restarted
+          # enabled: yes

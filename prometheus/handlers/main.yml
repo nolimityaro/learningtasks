@@ -1,0 +1,29 @@
+---
+handlers:
+  - name: Reload and start Prometheus
+    ansible.builtin.systemd:
+      name: prometheus
+      state: restarted
+      enabled: yes
+      daemon_reload: yes
+
+  - name: Reload systemd
+    ansible.builtin.systemd:
+      daemon_reload: yes
+
+  - name: Ensure Node Exporter running
+    ansible.builtin.systemd:
+      name: node_exporter
+      state: restarted
+      enabled: yes
+
+        # - name: Reload Node Exporter Daemon
+        #ansible.builtin.command: systemctl daemon-reload
+        # listen: "Restart Node Exporter"
+
+        #- name: Reload and start Node Exporter 
+        #ansible.builtin.systemd:
+        # name: node_exporter
+        # state: restarted
+        # enabled: yes
+        #daemon_reload: yes

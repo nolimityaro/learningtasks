@@ -1,0 +1,41 @@
+# Networking Assessment
+
+### 1. What is the OSI model?
+The OSI model is a standard way of transferring data and communication between 2 or more computer devices. It was created by International Organisation for standardisation.
+
+### 1. Explain the different layers of the OSI model.  
+It has seven layers, namely:
+* Application layer
+* Presentation layer
+* Session Layer
+* Transport layer
+* Network layer
+* Data link layer
+* Physical layer
+
+### 1. What do you mean by the TCP/IP Model?
+The TCP/IP model is a method of transferring data and communicating across devices over the internet. The IP stands for Internet Protocol, which is a way to identify devices and destinations of data over the internet. It works in conjunction with the TCP, which stands for Transmission Control Protocol. It is basically in charge of ensuring information is sent in units called data packets. It also ensures the data packets are assembled properly when they arrive at their destination and that incomplete data packets are resent.
+
+### 1. What do you mean by HTTP, TCP and UDP?
+* HTTP stands for Hypertext Text Transfer Protocol and is an application layer protocol that powers websites as we know it. It enables information to be transferred between networked devices. 
+
+* TCP stands for Transmission Control Protocol. It is basically in charge of ensuring information is sent in units called data packets. It also ensures the data packets are assembled properly when they arrive at their destination and that incomplete data packets are resent.
+
+* UDP stands for User Datagram Protocol. It is a method of transferring information over the internet, like the TCP, but faster. It is faster because unlike the TCP, it does not establish a connection or handshake before data is sent. It sends data packets, while specifying the order in which they should be arranged. The drawback is that data packets can get lost in transit and it is not as reliable as the TCP model.
+
+
+### 1. What is a Firewall?
+A firewall is a security measure over private networks that stops specific data packets from coming in, out of or moving within private networks. It is usually a software and is intended to curb malicious activities in internet networks.
+
+### 1. Explain DNS 
+
+DNS means Domain Name System and is a way to assign human readable host names to IP addresses. So instead of people remembering complex and long IP addresses (especially IPv6 addresses), a DNS is used to recall specific IP addresses to easy-to-remember host names.
+
+The typical flow of a DNS system is as follows:
+	* A user types in a host name into their browser and a request is sent over the internet into a DNS recursive resolver.
+	* The resolver then queries a DNS root nameserver.
+	* The root server responds with the name of a TLD (Top level domain) DNS server, which stores information on whether the website is on a .com or .net for example.
+	* The resolver then makes a request to the .com or .net TLD
+	* Then the TLD server responds with the IP address of the specific domainname server.
+	* Lastly the resolver sends a query to the domain’s name server
+	* The DNS then responds to the web browser with the IP address of the domain requested initially.

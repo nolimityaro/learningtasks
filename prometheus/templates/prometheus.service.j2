@@ -1,0 +1,18 @@
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+RestartSec=30s
+ExecStart=/opt/prometheus-2.48.0.linux-amd64/prometheus \
+  --config.file=/opt/prometheus-2.48.0.linux-amd64/prometheus.yml \
+  --storage.tsdb.path=/var/lib/prometheus/data \
+  --web.listen-address=0.0.0.0:9090
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+# Kubernetes Explained
+
+Kubernetes is used to orchestrate containers.
+
+This means that kubernetes is used to make containerized applications highly available in the event a container fails for whatever reason.
+
+It can also be used to scale up or down containerized applications or services according to the amount of traffic it is getting. This helps in managing resources in the sense that whenever a business is in a season where there are unusual amounts of users of an application or service, kubernetes can help increase the number of pods/containers so as to be able to handle the load, without the infrastructure team manually deploying more servers to handle the traffic. This would have taken more resources, especially in a case where the infrastructure team deploys more servers than necessary, and it would take time and effort. 
+
+With kubernetes, all of this is avoided as it can automatically scale the pods/contianers to the required number of copies that will handle the proportional traffic.

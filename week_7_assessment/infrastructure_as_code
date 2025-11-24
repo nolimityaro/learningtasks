@@ -1,0 +1,9 @@
+# Infrastructure as Code
+
+Infrastructure as code (also known as IaC) is a concept and practice in DevOps that enables you set up and maintain software infrastructure as code rather than manually, as in maintaining your own data centers or manually on cloud provider platforms.
+
+It is a cloud computing practice. Which means it works best in cloud computing environments and helps set up infrastructure on cloud provider platforms. It takes away the effort and overhead cost of running your own data centers. And even in a cloud environment, it eliminates the need to manually set up the infrastructure yourself on the dashboards and helps ensure consistency and reliability on software infrastructure.
+
+Infrastructure as code also helps reduce time spent on configuring software infrastructure, it helps promote reusability and helps software engineering teams make faster changes to the infrastructure, for example, in cases where it has to be scaled up or down.
+
+Examples of IaC tools include Terraform, Pulumi, AWS Cloudformation, Ansible, Puppet, Chef, etc.

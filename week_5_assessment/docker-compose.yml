@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  nestapp:
+    build: ./nestapp/my-nest-app
+    container_name: nestapp
+    command: npm run start
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+  djangoapp:
+    build: ./djangoapp/myproject
+    container_name: djangoapp
+    command: python manage.py runserver 0.0.0.0:8000
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    networks:
+      - app-network
+
+  nginx:
+    build: ./nginx
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - nestapp
+      - djangoapp
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

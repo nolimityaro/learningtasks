@@ -1,0 +1,15 @@
+[Unit]
+Description=Node Exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+Restart=always
+RestartSec=10s
+ExecStart=/opt/node_exporter-1.7.0.linux-amd64/node_exporter
+
+[Install]
+WantedBy=multi-user.target

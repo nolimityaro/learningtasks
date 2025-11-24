@@ -1,0 +1,15 @@
+replicaCount: 2
+
+image:
+  repository: nolimityaro/blockopssamplewebpage
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  name: webpage-service
+  type: ClusterIP
+  port: 80
+  targetPort: 9000
+
+env:
+  name: dev

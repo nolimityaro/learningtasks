@@ -1,0 +1,43 @@
+---
+- name: Install curl, Apache, and Nginx on Ubuntu servers
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install curl
+      apt:
+        name: curl
+        state: present
+
+    - name: Install Apache (apache2)
+      apt:
+        name: apache2
+        state: present
+
+    - name: Change Apache port to 8080
+      lineinfile:
+        path: /etc/apache2/ports.conf
+        regexp: '^Listen 80'
+        line: 'Listen 8080'
+        backrefs: yes
+      notify: Restart Apache
+
+    - name: Ensure Apache is enabled and started
+      service:
+        name: apache2
+        enabled: yes
+        state: started
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+  handlers:
+    - name: Restart Apache
+      service:
+        name: apache2
+        state: restarted

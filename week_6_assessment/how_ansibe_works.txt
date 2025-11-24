@@ -1,0 +1,9 @@
+# How does Ansible work?
+
+Ansible is a configuration management tool that uses code for the installation of and set up of servers in such a way that it is repeatable and configurations are consistent across all servers.
+
+It works by installing ansible on your local machine that has modules (which is basically the configurations and instructions for the apps on the remote servers) and the inventory (which is a list of servers you need to push to and their state).
+
+Playbooks are written in yaml.
+
+Playbooks are a set of instructions that outline how to set up the remote servers and the inventory lists out how to connect to them (Usually through SSH).
